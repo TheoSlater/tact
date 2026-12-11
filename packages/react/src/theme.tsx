@@ -20,7 +20,7 @@ type DeepPartial<T> = { [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]>
 export type ThemeOptions = DeepPartial<Theme>;
 const defaults: Theme = {
   colors: { background:'#fff', foreground:'#171717', surface:'#fff', muted:'#737373', border:'#d4d4d4', primary:'#171717', primaryForeground:'#fff', secondary:'#e5e5e5', danger:'#dc2626', success:'#16a34a', warning:'#d97706', focusRing:'#6366f1' },
-  typography:{fontFamily:'inherit',fontSize:14}, spacing:{xs:4,sm:8,md:16,lg:24}, radius:{sm:4,md:6,lg:12}, border:{width:1,style:'solid'}, shadow:{sm:'0 1px 2px rgb(0 0 0 / .08)',md:'0 4px 12px rgb(0 0 0 / .12)'}, control:{height:36}, motion:{duration:150,easing:'cubic-bezier(.2,0,0,1)'}, zIndex:{dropdown:1000,modal:1100,tooltip:1200}, colorSchemes:{}, components:{}
+  typography:{fontFamily:'inherit',fontSize:14}, spacing:{xs:4,sm:8,md:16,lg:24}, radius:{sm:4,md:6,lg:12}, border:{width:1,style:'solid'}, shadow:{sm:'0 1px 2px rgb(0 0 0 / .08)',md:'0 4px 12px rgb(0 0 0 / .12)'}, control:{height:36}, motion:{duration:150,easing:'cubic-bezier(.2,0,0,1)'}, zIndex:{dropdown:1000,modal:1100,tooltip:1200}, colorSchemes:{dark:{colors:{background:'#171717',foreground:'#f5f5f5',surface:'#171717',muted:'#a3a3a3',border:'#525252',primary:'#f5f5f5',primaryForeground:'#171717'}}}, components:{}
 };
 function merge<T extends object>(a:T,b?: unknown):T { const out={...a} as T; if(b && typeof b==='object') for(const key of Object.keys(b) as (keyof T)[]) { const av=a[key], bv=(b as T)[key]; (out as any)[key]=av && bv && typeof av==='object' && typeof bv==='object' ? merge(av as object,bv) : bv; } return out; }
 export function createTheme(options: ThemeOptions = {}): Theme { return merge(defaults, options); }
@@ -32,8 +32,8 @@ function vars(theme:Theme,scheme:'light'|'dark') { const values=merge(theme.colo
 export function useTheme(){return useContext(ThemeContext)}
 export function useColorScheme(){return useContext(SchemeContext)}
 export function useButtonDefaults(){return useContext(ThemeContext).components.Button?.defaultProps ?? {}}
-export function ThemeProvider({theme,children,mode='light',defaultMode,onModeChange,storageKey}: {theme:Theme;children:ReactNode;mode?:ColorScheme;defaultMode?:ColorScheme;onModeChange?:(mode:ColorScheme)=>void;storageKey?:string}) {
- const controlled=onModeChange!==undefined; const [local,setLocal]=useState<ColorScheme>(defaultMode ?? mode); const active=controlled?mode:local;
+export function ThemeProvider({theme,children,mode,defaultMode='light',onModeChange,storageKey}: {theme:Theme;children:ReactNode;mode?:ColorScheme;defaultMode?:ColorScheme;onModeChange?:(mode:ColorScheme)=>void;storageKey?:string}) {
+ const controlled=mode!==undefined; const [local,setLocal]=useState<ColorScheme>(defaultMode); const active=mode ?? local;
  const [system,setSystem]=useState(false);
  useEffect(()=>{if(typeof window==='undefined')return;const mq=window.matchMedia('(prefers-color-scheme: dark)');const update=()=>setSystem(mq.matches);update();mq.addEventListener?.('change',update);return()=>mq.removeEventListener?.('change',update)},[]);
  useEffect(()=>{if(!storageKey||typeof window==='undefined')return;try{const saved=localStorage.getItem(storageKey) as ColorScheme|null;if(saved&&!controlled)setLocal(saved)}catch{}},[storageKey,controlled]);
