@@ -1,0 +1,9 @@
+{
+  "description": "Initial measured Button bundle baseline. Refresh with pnpm bench:bundle after reviewing measured deltas.",
+  "initialGzipBytes": {
+    "nativeReactJs": 69391,
+    "baseUiIncrement": 3727,
+    "libraryWrapperIncrement": 411,
+    "componentCss": 470
+  }
+}

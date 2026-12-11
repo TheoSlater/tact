@@ -1,0 +1,12 @@
+{
+  "components": [
+    {
+      "name": "Button",
+      "entry": "@tact-ui/react",
+      "subpath": "@tact-ui/react/button",
+      "javascript": 1024,
+      "css": 1024,
+      "dependencies": []
+    }
+  ]
+}

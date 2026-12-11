@@ -1,0 +1,6 @@
+{
+  "description": "Compressed component asset budgets; shared app and token styles are reported separately.",
+  "components": {
+    "Button": { "gzipJavaScriptBytes": 1024, "gzipCssBytes": 1024, "additionalRuntimeDependencies": 0, "domNodes": 1 }
+  }
+}
