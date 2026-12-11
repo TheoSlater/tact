@@ -1,19 +1,32 @@
-@layer tact.reset, tact.base, tact.components, tact.utilities;
+@layer tact.tokens, tact.components, tact.theme, tact.utilities;
 
-@layer tact.base {
+@layer tact.tokens {
   :root {
     color-scheme: light;
     --tact-color-background: #ffffff;
     --tact-color-foreground: #171717;
+    --tact-color-surface: #ffffff;
     --tact-color-muted: #737373;
-    --tact-radius: 0.375rem;
-    --tact-font-family: system-ui, sans-serif;
+    --tact-color-border: #d4d4d4;
+    --tact-color-primary: #171717;
+    --tact-color-primary-foreground: #ffffff;
+    --tact-color-secondary: #e5e5e5;
+    --tact-color-danger: #dc2626;
+    --tact-color-success: #16a34a;
+    --tact-color-warning: #d97706;
+    --tact-color-focus-ring: #6366f1;
+    --tact-radius-md: 6px;
+    --tact-font-family: inherit;
   }
 
-  [data-theme="dark"] {
+  [data-tact-color-scheme="dark"] {
     color-scheme: dark;
     --tact-color-background: #171717;
     --tact-color-foreground: #f5f5f5;
     --tact-color-muted: #a3a3a3;
+    --tact-color-surface: #171717;
+    --tact-color-border: #525252;
+    --tact-color-primary: #f5f5f5;
+    --tact-color-primary-foreground: #171717;
   }
 }

@@ -1,8 +1,8 @@
 @layer tact.components {
   .button {
     appearance: none;
-    border: 1px solid var(--tact-color-muted);
-    border-radius: var(--tact-radius);
+    border: 1px solid var(--tact-color-border);
+    border-radius: var(--tact-radius-md);
     padding: 0.5rem 0.875rem;
     background: var(--tact-color-background);
     color: var(--tact-color-foreground);

@@ -2,4 +2,7 @@
   html, body, #root { min-height: 100%; margin: 0; }
   main { min-height: 100vh; padding: 1rem; box-sizing: border-box; background: var(--tact-color-background); color: var(--tact-color-foreground); font-family: var(--tact-font-family); }
   button { font: inherit; }
+  h1 { font-size: 1.5rem; }
+  nav, section { display: flex; gap: .75rem; margin-block: 1rem; }
+  .playground-button { background: var(--tact-color-primary); color: white; }
 }
