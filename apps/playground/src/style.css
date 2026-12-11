@@ -1,0 +1,5 @@
+@layer app {
+  html, body, #root { min-height: 100%; margin: 0; }
+  main { min-height: 100vh; padding: 1rem; box-sizing: border-box; background: var(--tact-color-background); color: var(--tact-color-foreground); font-family: var(--tact-font-family); }
+  button { font: inherit; }
+}

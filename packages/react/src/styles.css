@@ -1,0 +1,19 @@
+@layer tact.reset, tact.base, tact.components, tact.utilities;
+
+@layer tact.base {
+  :root {
+    color-scheme: light;
+    --tact-color-background: #ffffff;
+    --tact-color-foreground: #171717;
+    --tact-color-muted: #737373;
+    --tact-radius: 0.375rem;
+    --tact-font-family: system-ui, sans-serif;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --tact-color-background: #171717;
+    --tact-color-foreground: #f5f5f5;
+    --tact-color-muted: #a3a3a3;
+  }
+}
