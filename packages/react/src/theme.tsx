@@ -16,14 +16,13 @@ export type Theme = {
   colorSchemes: { light?: Partial<{ colors: Partial<Theme['colors']> }>; dark?: Partial<{ colors: Partial<Theme['colors']> }> };
   components: { Button?: { defaultProps?: Partial<ButtonProps>; styleOverrides?: { root?: Record<string, unknown> } } };
 };
-export type ThemeOptions = Partial<Omit<Theme, 'colorSchemes'|'components'>> & {
-  colorSchemes?: Theme['colorSchemes']; components?: Theme['components'];
-};
+type DeepPartial<T> = { [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K] };
+export type ThemeOptions = DeepPartial<Theme>;
 const defaults: Theme = {
   colors: { background:'#fff', foreground:'#171717', surface:'#fff', muted:'#737373', border:'#d4d4d4', primary:'#171717', primaryForeground:'#fff', secondary:'#e5e5e5', danger:'#dc2626', success:'#16a34a', warning:'#d97706', focusRing:'#6366f1' },
   typography:{fontFamily:'inherit',fontSize:14}, spacing:{xs:4,sm:8,md:16,lg:24}, radius:{sm:4,md:6,lg:12}, border:{width:1,style:'solid'}, shadow:{sm:'0 1px 2px rgb(0 0 0 / .08)',md:'0 4px 12px rgb(0 0 0 / .12)'}, control:{height:36}, motion:{duration:150,easing:'cubic-bezier(.2,0,0,1)'}, zIndex:{dropdown:1000,modal:1100,tooltip:1200}, colorSchemes:{}, components:{}
 };
-function merge<T extends object>(a:T,b?: Partial<T>):T { const out={...a} as T; if(b) for(const key of Object.keys(b) as (keyof T)[]) { const av=a[key], bv=b[key]; (out as any)[key]=av && bv && typeof av==='object' && typeof bv==='object' ? merge(av as object,bv as object) : bv; } return out; }
+function merge<T extends object>(a:T,b?: unknown):T { const out={...a} as T; if(b && typeof b==='object') for(const key of Object.keys(b) as (keyof T)[]) { const av=a[key], bv=(b as T)[key]; (out as any)[key]=av && bv && typeof av==='object' && typeof bv==='object' ? merge(av as object,bv) : bv; } return out; }
 export function createTheme(options: ThemeOptions = {}): Theme { return merge(defaults, options); }
 const ThemeContext = createContext<Theme>(createTheme());
 const SchemeContext = createContext<{mode:ColorScheme;resolvedMode:'light'|'dark';setMode:(m:ColorScheme)=>void}>({mode:'light',resolvedMode:'light',setMode:()=>{}});
