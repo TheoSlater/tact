@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.vite/
+benchmarks/.tmp/
+benchmarks/results/*
+!benchmarks/results/baseline.json
