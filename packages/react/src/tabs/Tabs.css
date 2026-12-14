@@ -1,0 +1,69 @@
+@layer tact.tokens, tact.components;
+
+@layer tact.components {
+  .tact-tabs {
+    display: grid;
+    gap: var(--tact-space-3);
+    font-family: var(--tact-font-family);
+  }
+
+  .tact-tabs-list {
+    display: flex;
+    gap: var(--tact-space-4);
+    border-bottom: var(--tact-border-width) solid var(--tact-color-border);
+  }
+
+  .tact-tab {
+    position: relative;
+    padding: var(--tact-space-2) 0;
+    border: 0;
+    background: none;
+    color: var(--tact-color-muted);
+    font: inherit;
+    font-size: var(--tact-font-size-sm);
+    font-weight: var(--tact-font-weight-medium);
+    cursor: pointer;
+    transition: color var(--tact-duration-fast) var(--tact-ease-standard);
+  }
+
+  .tact-tab:focus-visible {
+    outline: none;
+    box-shadow: var(--tact-focus-ring);
+    border-radius: var(--tact-radius-sm);
+  }
+
+  .tact-tab:hover:not([data-disabled]) {
+    color: var(--tact-color-foreground);
+  }
+
+  .tact-tab[data-active] {
+    color: var(--tact-color-foreground);
+  }
+
+  .tact-tab[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Underline: a scaled pseudo-element, so the transition is transform only. */
+  .tact-tab::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(-1 * var(--tact-border-width));
+    height: 2px;
+    background: var(--tact-color-foreground);
+    transform: scaleX(0);
+    transition: transform var(--tact-duration-base) var(--tact-ease-emphasized);
+  }
+
+  .tact-tab[data-active]::after {
+    transform: scaleX(1);
+  }
+
+  .tact-tabs-panel:focus-visible {
+    outline: none;
+    box-shadow: var(--tact-focus-ring);
+  }
+}

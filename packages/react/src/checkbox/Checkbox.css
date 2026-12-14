@@ -1,0 +1,86 @@
+@layer tact.tokens, tact.components;
+
+@layer tact.components {
+  .tact-checkbox {
+    box-sizing: border-box;
+    display: inline-grid;
+    place-items: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    padding: 0;
+    flex-shrink: 0;
+    border: var(--tact-border-width) solid var(--tact-color-border-strong);
+    border-radius: var(--tact-radius-sm);
+    background: var(--tact-color-surface);
+    color: var(--tact-color-primary-foreground);
+    cursor: pointer;
+    transition:
+      background-color var(--tact-duration-fast) var(--tact-ease-standard),
+      border-color var(--tact-duration-fast) var(--tact-ease-standard);
+  }
+
+  .tact-checkbox:focus-visible {
+    outline: none;
+    box-shadow: var(--tact-focus-ring);
+  }
+
+  .tact-checkbox:hover:not([data-disabled]) {
+    border-color: var(--tact-color-muted);
+  }
+
+  .tact-checkbox[data-checked],
+  .tact-checkbox[data-indeterminate] {
+    background: var(--tact-color-primary);
+    border-color: var(--tact-color-primary);
+  }
+
+  .tact-checkbox[data-invalid] {
+    border-color: var(--tact-color-danger);
+  }
+
+  .tact-checkbox[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .tact-checkbox-indicator {
+    display: grid;
+    place-items: center;
+    /* Enter animation: scale and fade in. Base UI sets data-starting-style on mount. */
+    transition:
+      transform var(--tact-duration-fast) var(--tact-ease-standard),
+      opacity var(--tact-duration-fast) var(--tact-ease-standard);
+  }
+
+  .tact-checkbox-indicator[data-starting-style],
+  .tact-checkbox-indicator[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  .tact-checkbox-indicator svg {
+    width: 0.75rem;
+    height: 0.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .tact-checkbox-check {
+    display: none;
+  }
+
+  .tact-checkbox-indicator[data-checked] .tact-checkbox-check {
+    display: inline;
+  }
+
+  .tact-checkbox-dash {
+    display: none;
+  }
+
+  .tact-checkbox-indicator[data-indeterminate] .tact-checkbox-dash {
+    display: inline;
+  }
+}

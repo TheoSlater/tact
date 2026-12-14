@@ -1,0 +1,26 @@
+@layer tact.tokens, tact.components;
+
+@layer tact.components {
+  .tact-field {
+    display: grid;
+    gap: var(--tact-space-1);
+    font-family: var(--tact-font-family);
+  }
+
+  .tact-field-label {
+    font-size: var(--tact-font-size-sm);
+    font-weight: var(--tact-font-weight-medium);
+    color: var(--tact-color-foreground);
+  }
+
+  .tact-field-description {
+    margin: 0;
+    font-size: var(--tact-font-size-sm);
+    color: var(--tact-color-muted);
+  }
+
+  .tact-field-error {
+    font-size: var(--tact-font-size-sm);
+    color: var(--tact-color-danger);
+  }
+}

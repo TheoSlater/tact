@@ -52,6 +52,7 @@
     --tact-radius-sm: 4px;
     --tact-radius-md: 6px;
     --tact-radius-lg: 10px;
+    --tact-radius-full: 9999px;
     --tact-border-width: 1px;
 
     --tact-control-height-sm: 2rem;

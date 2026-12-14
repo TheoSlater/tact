@@ -1,0 +1,57 @@
+@layer tact.tokens, tact.components;
+
+@layer tact.components {
+  .tact-switch {
+    --tact-switch-width: 2.25rem;
+    --tact-switch-height: 1.25rem;
+    --tact-switch-inset: 2px;
+
+    box-sizing: border-box;
+    position: relative;
+    display: inline-block;
+    width: var(--tact-switch-width);
+    height: var(--tact-switch-height);
+    padding: 0;
+    flex-shrink: 0;
+    border: var(--tact-border-width) solid var(--tact-color-border-strong);
+    border-radius: var(--tact-radius-full);
+    background: var(--tact-color-border-strong);
+    cursor: pointer;
+    transition: background-color var(--tact-duration-fast) var(--tact-ease-standard);
+  }
+
+  .tact-switch[data-checked] {
+    background: var(--tact-color-primary);
+    border-color: var(--tact-color-primary);
+  }
+
+  .tact-switch:focus-visible {
+    outline: none;
+    box-shadow: var(--tact-focus-ring);
+  }
+
+  .tact-switch[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .tact-switch-thumb {
+    position: absolute;
+    top: 50%;
+    left: var(--tact-switch-inset);
+    width: calc(var(--tact-switch-height) - 2 * var(--tact-switch-inset));
+    height: calc(var(--tact-switch-height) - 2 * var(--tact-switch-inset));
+    margin-top: calc((var(--tact-switch-height) - 2 * var(--tact-switch-inset)) / -2);
+    border-radius: 50%;
+    background: var(--tact-color-surface);
+    box-shadow: var(--tact-shadow-sm);
+    transition: transform var(--tact-duration-base) var(--tact-ease-emphasized);
+  }
+
+  .tact-switch[data-checked] .tact-switch-thumb {
+    background: var(--tact-color-primary-foreground);
+    transform: translateX(
+      calc(var(--tact-switch-width) - var(--tact-switch-height) - 2 * var(--tact-border-width))
+    );
+  }
+}

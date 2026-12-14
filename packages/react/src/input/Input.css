@@ -1,0 +1,42 @@
+@layer tact.tokens, tact.components;
+
+@layer tact.components {
+  .tact-input {
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--tact-control-height-md);
+    padding-inline: var(--tact-space-3);
+    border: var(--tact-border-width) solid var(--tact-color-border-strong);
+    border-radius: var(--tact-radius-md);
+    background: var(--tact-color-surface);
+    color: var(--tact-color-foreground);
+    font-family: var(--tact-font-family);
+    font-size: var(--tact-font-size-sm);
+    line-height: 1;
+    transition:
+      border-color var(--tact-duration-fast) var(--tact-ease-standard),
+      background-color var(--tact-duration-fast) var(--tact-ease-standard);
+  }
+
+  .tact-input:focus-visible {
+    outline: none;
+    box-shadow: var(--tact-focus-ring);
+  }
+
+  .tact-input::placeholder {
+    color: var(--tact-color-muted);
+  }
+
+  .tact-input:hover:not([data-disabled]) {
+    border-color: var(--tact-color-muted);
+  }
+
+  .tact-input[data-invalid] {
+    border-color: var(--tact-color-danger);
+  }
+
+  .tact-input[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

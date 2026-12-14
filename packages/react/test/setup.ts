@@ -18,6 +18,18 @@ if (typeof window !== 'undefined') {
     }));
   }
 
+  // jsdom has no PointerEvent. Base UI's press handling constructs one.
+  if (typeof window.PointerEvent === 'undefined') {
+    class PointerEventPolyfill extends MouseEvent {
+      pointerId: number;
+      constructor(type: string, init: PointerEventInit = {}) {
+        super(type, init);
+        this.pointerId = init.pointerId ?? 0;
+      }
+    }
+    window.PointerEvent = PointerEventPolyfill as unknown as typeof PointerEvent;
+  }
+
   afterEach(() => {
     cleanup();
     window.localStorage.clear();
