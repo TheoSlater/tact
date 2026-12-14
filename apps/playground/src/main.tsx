@@ -1,67 +1,71 @@
 import '@tact-ui/react/styles.css';
-import { applyColorScheme, type ColorScheme } from '@tact-ui/react';
-import { StrictMode, useState } from 'react';
+import { Button, type ColorScheme, ThemeProvider, useColorScheme } from '@tact-ui/react';
+import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
 const schemes: ColorScheme[] = ['system', 'light', 'dark'];
 
-function App() {
-  const [scheme, setScheme] = useState<ColorScheme>('system');
-
-  const choose = (next: ColorScheme) => {
-    setScheme(next);
-    applyColorScheme(next);
-  };
-
+function SchemePicker() {
+  const { scheme, setScheme } = useColorScheme();
   return (
-    <main style={{ padding: 'var(--tact-space-8)', display: 'grid', gap: 'var(--tact-space-4)' }}>
-      <h1 style={{ margin: 0, fontSize: 'var(--tact-font-size-lg)' }}>Tact foundation</h1>
-      <fieldset
-        style={{ display: 'flex', gap: 'var(--tact-space-2)', border: 0, margin: 0, padding: 0 }}
-      >
-        <legend className="sr-only">Color scheme</legend>
-        {schemes.map((s) => (
-          <button
-            key={s}
-            type="button"
-            aria-pressed={scheme === s}
-            onClick={() => choose(s)}
-            style={{
-              padding: 'var(--tact-space-2) var(--tact-space-3)',
-              border: 'var(--tact-border-width) solid var(--tact-color-border-strong)',
-              borderRadius: 'var(--tact-radius-md)',
-              background: scheme === s ? 'var(--tact-color-primary)' : 'var(--tact-color-surface)',
-              color:
-                scheme === s
-                  ? 'var(--tact-color-primary-foreground)'
-                  : 'var(--tact-color-foreground)',
-              font: 'inherit',
-              cursor: 'pointer',
-            }}
-          >
-            {s}
-          </button>
-        ))}
-      </fieldset>
-      <p style={{ color: 'var(--tact-color-muted)', margin: 0 }}>
-        Tokens resolve through <code>light-dark()</code>. Switching scheme changes no React state
-        beyond this button.
-      </p>
-      <div
+    <fieldset
+      style={{ display: 'flex', gap: 'var(--tact-space-2)', border: 0, margin: 0, padding: 0 }}
+    >
+      <legend className="sr-only">Color scheme</legend>
+      {schemes.map((s) => (
+        <Button
+          key={s}
+          variant={scheme === s ? 'primary' : 'secondary'}
+          aria-pressed={scheme === s}
+          onClick={() => setScheme(s)}
+        >
+          {s}
+        </Button>
+      ))}
+    </fieldset>
+  );
+}
+
+function App() {
+  return (
+    <ThemeProvider storageKey="tact-playground">
+      <main
         style={{
-          padding: 'var(--tact-space-4)',
-          background: 'var(--tact-color-surface-raised)',
-          border: 'var(--tact-border-width) solid var(--tact-color-border)',
-          borderRadius: 'var(--tact-radius-lg)',
-          boxShadow: 'var(--tact-shadow-sm)',
+          minHeight: '100vh',
+          padding: 'var(--tact-space-8)',
+          display: 'grid',
+          gap: 'var(--tact-space-4)',
+          background: 'var(--tact-color-background)',
+          color: 'var(--tact-color-foreground)',
         }}
       >
-        <span style={{ color: 'var(--tact-color-accent)' }}>Accent</span> ·{' '}
-        <span style={{ color: 'var(--tact-color-success)' }}>Success</span> ·{' '}
-        <span style={{ color: 'var(--tact-color-warning)' }}>Warning</span> ·{' '}
-        <span style={{ color: 'var(--tact-color-danger)' }}>Danger</span>
-      </div>
-    </main>
+        <h1 style={{ margin: 0, fontSize: 'var(--tact-font-size-lg)' }}>Tact foundation</h1>
+        <SchemePicker />
+
+        <section style={{ display: 'grid', gap: 'var(--tact-space-3)', justifyItems: 'start' }}>
+          <p style={{ color: 'var(--tact-color-muted)', margin: 0 }}>Button variants</p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--tact-space-2)' }}>
+            <Button>Primary</Button>
+            <Button variant="secondary">Secondary</Button>
+            <Button variant="ghost">Ghost</Button>
+            <Button variant="danger">Danger</Button>
+            <Button disabled>Disabled</Button>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--tact-space-2)' }}>
+            <Button size="sm">Small</Button>
+            <Button size="md">Medium</Button>
+            <Button size="lg">Large</Button>
+          </div>
+        </section>
+
+        <ThemeProvider theme={{ colors: { primary: '#4f46e5', primaryForeground: '#ffffff' } }}>
+          <section style={{ display: 'grid', gap: 'var(--tact-space-2)', justifyItems: 'start' }}>
+            <p style={{ color: 'var(--tact-color-muted)', margin: 0 }}>Scoped theme override</p>
+            <Button>Indigo primary</Button>
+          </section>
+        </ThemeProvider>
+      </main>
+    </ThemeProvider>
   );
 }
 

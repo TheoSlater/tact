@@ -23,6 +23,7 @@
   --tact-color-primary-foreground: light-dark(#fafafa, #18181b);
   --tact-color-accent: light-dark(#4f46e5, #818cf8);
   --tact-color-danger: light-dark(#dc2626, #f87171);
+  --tact-color-danger-foreground: light-dark(#ffffff, #18181b);
   --tact-color-success: light-dark(#16a34a, #4ade80);
   --tact-color-warning: light-dark(#d97706, #fbbf24);
 

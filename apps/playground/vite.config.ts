@@ -1,11 +1,12 @@
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import { componentCss } from '../../packages/react/build/component-css';
 
 const libSrc = fileURLToPath(new URL('../../packages/react/src', import.meta.url));
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), componentCss()],
   resolve: {
     // Develop against library source so edits show up without a build step.
     alias: [
