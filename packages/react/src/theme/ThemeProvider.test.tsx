@@ -146,6 +146,29 @@ describe('themeStyle', () => {
   });
 });
 
+describe('ThemeProvider with blocked storage', () => {
+  it('still applies a chosen scheme when localStorage throws', () => {
+    const broken = () => {
+      throw new Error('blocked');
+    };
+    // Restore only these spies: restoreAllMocks would also undo the shared matchMedia stub.
+    const getItem = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(broken);
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(broken);
+    try {
+      render(
+        <ThemeProvider storageKey="tact-blocked">
+          <SchemeProbe />
+        </ThemeProvider>,
+      );
+      fireEvent.click(screen.getByRole('button', { name: 'dark' }));
+      expect(screen.getByTestId('state')).toHaveTextContent('dark:dark');
+    } finally {
+      getItem.mockRestore();
+      setItem.mockRestore();
+    }
+  });
+});
+
 describe('ThemeProvider hydration', () => {
   it('hydrates server markup without a mismatch when a scheme is stored', async () => {
     window.localStorage.setItem('tact-hydrate', 'dark');

@@ -96,13 +96,16 @@ The provider is a `display: contents` element. It does not set a page background
 | Entry      | JS gzip | CSS gzip |
 | ---------- | ------- | -------- |
 | `button`   | 3.3 kB  | 0.8 kB   |
-| `input`    | 9.8 kB  | 0.4 kB   |
 | `checkbox` | 8.5 kB  | 0.6 kB   |
-| `switch`   | 6.4 kB  | 0.5 kB   |
-| `tabs`     | 13.7 kB | 0.5 kB   |
+| `dialog`   | 24.2 kB | 0.6 kB   |
+| `field`    | 9.8 kB  | 0.2 kB   |
+| `form`     | 3.4 kB  | < 0.1 kB |
+| `input`    | 9.8 kB  | 0.4 kB   |
 | `popover`  | 41.5 kB | 0.6 kB   |
 | `select`   | 45.9 kB | 0.8 kB   |
-| `dialog`   | 24.2 kB | 0.6 kB   |
+| `switch`   | 6.4 kB  | 0.5 kB   |
+| `tabs`     | 13.7 kB | 0.5 kB   |
+| `theme`    | 0.95 kB | < 0.1 kB |
 | `toast`    | 26.7 kB | 0.8 kB   |
 | `tooltip`  | 34.3 kB | 0.5 kB   |
 

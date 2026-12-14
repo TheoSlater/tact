@@ -60,20 +60,25 @@ function subscribeToStorage(onChange: () => void) {
   };
 }
 
+// Session fallback for when localStorage throws (sandboxed iframes, blocked or full storage).
+// Keeps a chosen scheme applied for this page even when it cannot be persisted.
+const sessionSchemes = new Map<string, ColorScheme>();
+
 function readStoredScheme(key: string): ColorScheme | null {
   try {
     const stored = window.localStorage.getItem(key);
     return SCHEMES.find((s) => s === stored) ?? null;
   } catch {
-    return null; // Storage can be blocked. Fall back to the default.
+    return sessionSchemes.get(key) ?? null;
   }
 }
 
 function writeStoredScheme(key: string, scheme: ColorScheme) {
+  sessionSchemes.set(key, scheme);
   try {
     window.localStorage.setItem(key, scheme);
   } catch {
-    // Storage can be full or blocked. The scheme still applies for this session.
+    // Persistence is unavailable. The session fallback above still applies the scheme.
   }
   for (const listener of storageListeners) listener();
 }
