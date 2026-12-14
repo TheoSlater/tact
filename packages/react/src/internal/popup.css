@@ -1,0 +1,50 @@
+/*
+ * Shared look for floating surfaces: popovers, tooltips, selects, menus and dialogs.
+ * Each component imports this file, so the surfaces match and stay small.
+ *
+ * Enter and exit use Base UI's data-starting-style and data-ending-style: scale and fade only.
+ */
+@layer tact.components {
+  /* Positioner: placed by Base UI. data-side picks the edge the popup grows from. */
+  .tact-positioner {
+    z-index: var(--tact-z-dropdown);
+  }
+
+  .tact-positioner[data-side="top"] {
+    --tact-popup-origin: center bottom;
+  }
+
+  .tact-positioner[data-side="bottom"] {
+    --tact-popup-origin: center top;
+  }
+
+  .tact-positioner[data-side="left"] {
+    --tact-popup-origin: right center;
+  }
+
+  .tact-positioner[data-side="right"] {
+    --tact-popup-origin: left center;
+  }
+
+  .tact-popup {
+    box-sizing: border-box;
+    padding: var(--tact-space-3);
+    background: var(--tact-color-surface-raised);
+    color: var(--tact-color-foreground);
+    border: var(--tact-border-width) solid var(--tact-color-border);
+    border-radius: var(--tact-radius-lg);
+    box-shadow: var(--tact-shadow-md);
+    font-family: var(--tact-font-family);
+    font-size: var(--tact-font-size-sm);
+    transform-origin: var(--tact-popup-origin, center top);
+    transition:
+      opacity var(--tact-duration-base) var(--tact-ease-standard),
+      transform var(--tact-duration-base) var(--tact-ease-emphasized);
+  }
+
+  .tact-popup[data-starting-style],
+  .tact-popup[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}

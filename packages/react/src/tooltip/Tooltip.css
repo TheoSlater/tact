@@ -1,0 +1,21 @@
+@layer tact.tokens, tact.components;
+
+@import url("../internal/popup.css") layer(tact.components);
+
+@layer tact.components {
+  .tact-tooltip-positioner {
+    z-index: var(--tact-z-tooltip);
+  }
+
+  .tact-tooltip {
+    padding: var(--tact-space-1) var(--tact-space-2);
+    max-width: 16rem;
+    font-size: var(--tact-font-size-sm);
+    line-height: 1.3;
+  }
+
+  .tact-tooltip-trigger:focus-visible {
+    outline: none;
+    box-shadow: var(--tact-focus-ring);
+  }
+}

@@ -1,17 +1,74 @@
 {
-  "$comment": "Per entry: exports a consumer uses, optional marker (default tact-<name>), and gzip budgets in bytes (React excluded). Budgets are measured size plus headroom. Base UI is most of the JS; the root barrel ships every component stylesheet, so prefer subpath imports.",
-  "button": { "use": ["Button"], "js": 3550, "css": 850 },
-  "checkbox": { "use": ["Checkbox"], "js": 8750, "css": 650 },
-  "field": { "use": ["Field"], "js": 10100, "css": 300 },
-  "form": { "use": ["Form"], "js": 3700, "css": 100 },
-  "input": { "use": ["Input"], "js": 10050, "css": 500 },
-  "switch": { "use": ["Switch"], "js": 6650, "css": 600 },
-  "tabs": { "use": ["Tabs"], "js": 14000, "css": 600 },
+  "$comment": "Per entry: exports a consumer uses, optional marker (default tact-<name>), and gzip budgets in bytes (React excluded). Budgets are measured size plus headroom. Base UI is most of the JS, and overlays cost the most (Floating UI positioning). The root barrel ships every component stylesheet, so prefer subpath imports.",
+  "button": {
+    "use": ["Button"],
+    "js": 3550,
+    "css": 850
+  },
+  "checkbox": {
+    "use": ["Checkbox"],
+    "js": 8750,
+    "css": 650
+  },
+  "field": {
+    "use": ["Field"],
+    "js": 10100,
+    "css": 300
+  },
+  "form": {
+    "use": ["Form"],
+    "js": 3700,
+    "css": 100
+  },
+  "input": {
+    "use": ["Input"],
+    "js": 10050,
+    "css": 500
+  },
+  "switch": {
+    "use": ["Switch"],
+    "js": 6650,
+    "css": 600
+  },
+  "tabs": {
+    "use": ["Tabs"],
+    "js": 14000,
+    "css": 600
+  },
   "theme": {
     "use": ["ThemeProvider", "useColorScheme"],
     "marker": "data-theme",
     "js": 900,
     "css": 64
   },
-  "root": { "use": ["Button"], "js": 3550, "css": 1650 }
+  "root": {
+    "use": ["Button"],
+    "js": 3550,
+    "css": 2500
+  },
+  "dialog": {
+    "use": ["Dialog"],
+    "js": 24450,
+    "css": 700
+  },
+  "popover": {
+    "use": ["Popover"],
+    "js": 41750,
+    "css": 700
+  },
+  "select": {
+    "use": ["Select"],
+    "js": 46200,
+    "css": 900
+  },
+  "toast": {
+    "use": ["Toast", "useToast"],
+    "js": 27000,
+    "css": 850
+  },
+  "tooltip": {
+    "use": ["Tooltip"],
+    "js": 34550,
+    "css": 550
+  }
 }

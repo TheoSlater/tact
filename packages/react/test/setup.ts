@@ -30,6 +30,18 @@ if (typeof window !== 'undefined') {
     window.PointerEvent = PointerEventPolyfill as unknown as typeof PointerEvent;
   }
 
+  // Floating UI measures with ResizeObserver, and Base UI waits on CSS animations before unmounting.
+  if (typeof globalThis.ResizeObserver === 'undefined') {
+    globalThis.ResizeObserver = class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    } as unknown as typeof ResizeObserver;
+  }
+  if (!Element.prototype.getAnimations) {
+    Element.prototype.getAnimations = () => [];
+  }
+
   afterEach(() => {
     cleanup();
     window.localStorage.clear();

@@ -1,0 +1,54 @@
+@layer tact.tokens, tact.components;
+
+@import url("../internal/popup.css") layer(tact.components);
+
+@layer tact.components {
+  /* Backdrop: fades in and out. Colors come from the overlay token. */
+  .tact-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--tact-z-modal);
+    background: var(--tact-color-overlay);
+    transition: opacity var(--tact-duration-base) var(--tact-ease-standard);
+  }
+
+  .tact-dialog-backdrop[data-starting-style],
+  .tact-dialog-backdrop[data-ending-style] {
+    opacity: 0;
+  }
+
+  /* Centered with inset and margin, not transform, so the scale animation stays free. */
+  .tact-dialog {
+    position: fixed;
+    inset: 0;
+    z-index: var(--tact-z-modal);
+    margin: auto;
+    width: min(28rem, calc(100vw - 2 * var(--tact-space-4)));
+    height: fit-content;
+    max-height: calc(100vh - 2 * var(--tact-space-4));
+    overflow: auto;
+    padding: var(--tact-space-5);
+  }
+
+  .tact-dialog-title {
+    margin: 0 0 var(--tact-space-2);
+    font-size: var(--tact-font-size-lg);
+    font-weight: var(--tact-font-weight-medium);
+  }
+
+  .tact-dialog-description {
+    margin: 0 0 var(--tact-space-4);
+    color: var(--tact-color-muted);
+  }
+
+  .tact-dialog-close,
+  .tact-dialog-trigger {
+    font: inherit;
+  }
+
+  .tact-dialog-close:focus-visible,
+  .tact-dialog-trigger:focus-visible {
+    outline: none;
+    box-shadow: var(--tact-focus-ring);
+  }
+}

@@ -7,6 +7,7 @@ import {
   useState,
   useSyncExternalStore,
 } from 'react';
+import { PortalContainerContext } from '../internal/portal-context.js';
 import { themeStyle } from './style.js';
 import type { ColorScheme, ThemeOverrides } from './types.js';
 
@@ -97,6 +98,9 @@ export function ThemeProvider({
     [controlled, storageKey, onSchemeChange],
   );
 
+  // Overlays portal into this element so their colors and overrides match the subtree.
+  const [portalContainer, setPortalContainer] = useState<HTMLDivElement | null>(null);
+
   const contextValue = useMemo(
     () => ({ scheme, resolvedScheme, setScheme }),
     [scheme, resolvedScheme, setScheme],
@@ -106,12 +110,15 @@ export function ThemeProvider({
   // light-dark() and the token overrides to this subtree.
   return (
     <ColorSchemeContext.Provider value={contextValue}>
-      <div
-        data-theme={scheme === 'system' ? undefined : scheme}
-        style={{ display: 'contents', ...themeStyle(theme) }}
-      >
-        {children}
-      </div>
+      <PortalContainerContext.Provider value={portalContainer}>
+        <div
+          ref={setPortalContainer}
+          data-theme={scheme === 'system' ? undefined : scheme}
+          style={{ display: 'contents', ...themeStyle(theme) }}
+        >
+          {children}
+        </div>
+      </PortalContainerContext.Provider>
     </ColorSchemeContext.Provider>
   );
 }

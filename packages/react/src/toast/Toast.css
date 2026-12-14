@@ -1,0 +1,87 @@
+@layer tact.tokens, tact.components;
+
+@import url("../internal/popup.css") layer(tact.components);
+
+@layer tact.components {
+  .tact-toast-viewport {
+    position: fixed;
+    right: var(--tact-space-4);
+    bottom: var(--tact-space-4);
+    z-index: var(--tact-z-toast);
+    display: grid;
+    gap: var(--tact-space-2);
+    width: min(22rem, calc(100vw - 2 * var(--tact-space-4)));
+    font-family: var(--tact-font-family);
+  }
+
+  .tact-toast {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--tact-space-3);
+    box-sizing: border-box;
+    padding: var(--tact-space-3) var(--tact-space-3) var(--tact-space-3) var(--tact-space-4);
+    background: var(--tact-color-surface-raised);
+    color: var(--tact-color-foreground);
+    border: var(--tact-border-width) solid var(--tact-color-border);
+    border-radius: var(--tact-radius-lg);
+    box-shadow: var(--tact-shadow-md);
+    font-size: var(--tact-font-size-sm);
+    transition:
+      opacity var(--tact-duration-base) var(--tact-ease-standard),
+      transform var(--tact-duration-base) var(--tact-ease-emphasized);
+  }
+
+  .tact-toast[data-starting-style],
+  .tact-toast[data-ending-style] {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+  }
+
+  .tact-toast-content {
+    display: grid;
+    gap: var(--tact-space-1);
+    flex: 1;
+    min-width: 0;
+  }
+
+  .tact-toast-title {
+    margin: 0;
+    font-weight: var(--tact-font-weight-medium);
+  }
+
+  .tact-toast-description {
+    margin: 0;
+    color: var(--tact-color-muted);
+  }
+
+  .tact-toast-close {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--tact-radius-sm);
+    background: none;
+    color: var(--tact-color-muted);
+    cursor: pointer;
+  }
+
+  .tact-toast-close:hover {
+    color: var(--tact-color-foreground);
+  }
+
+  .tact-toast-close:focus-visible {
+    outline: none;
+    box-shadow: var(--tact-focus-ring);
+  }
+
+  .tact-toast-close svg {
+    width: 0.75rem;
+    height: 0.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+}
