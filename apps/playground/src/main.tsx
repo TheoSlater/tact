@@ -1,5 +1,6 @@
 import '@tact-ui/react/styles.css';
-import { Button, type ColorScheme, ThemeProvider, useColorScheme } from '@tact-ui/react';
+import { Button } from '@tact-ui/react/button';
+import { type ColorScheme, ThemeProvider, useColorScheme } from '@tact-ui/react/theme';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 

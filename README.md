@@ -24,9 +24,12 @@ Lightweight, tree-shakeable React UI components with CSS-variable theming.
 
 ## Usage
 
+Import what you use. Each entry point is separate, so unused code never reaches your bundle.
+
 ```tsx
 import '@tact-ui/react/styles.css';
-import { Button, ThemeProvider } from '@tact-ui/react';
+import { Button } from '@tact-ui/react/button';
+import { ThemeProvider, useColorScheme } from '@tact-ui/react/theme';
 
 export function App() {
   return (
@@ -47,6 +50,13 @@ export function App() {
 }
 ```
 
+| Entry                       | Exports                                                           |
+| --------------------------- | ----------------------------------------------------------------- |
+| `@tact-ui/react/styles.css` | Design tokens (`--tact-*`). Import once.                          |
+| `@tact-ui/react/button`     | `Button`, `ButtonProps`, `ButtonVariant`, `ButtonSize`            |
+| `@tact-ui/react/theme`      | `ThemeProvider`, `useColorScheme`, color and theme types          |
+| `@tact-ui/react`            | Everything above. Tree-shakes to the same output as the subpaths. |
+
 `ThemeProvider` is optional. Without it, components use the default light and dark tokens.
 
 ## Theming
@@ -63,18 +73,21 @@ export function App() {
 
 The provider is a `display: contents` element. It does not set a page background, so set one with a token on your root element.
 
-## Components
+## Size
 
-| Component | Notes                                                                                                               |
-| --------- | ------------------------------------------------------------------------------------------------------------------- |
-| `Button`  | `variant`: `primary`, `secondary`, `ghost`, `danger`. `size`: `sm`, `md`, `lg`. Forwards its ref. Built on Base UI. |
+`pnpm size` measures what a consumer ships (gzip, React excluded) and fails when a budget in `packages/react/size-budgets.json` is exceeded. It also checks that `Button` pulls in no theme code.
 
-Each component loads its own stylesheet when imported, so unused components cost nothing.
+| Entry    | JS gzip | CSS gzip |
+| -------- | ------- | -------- |
+| `button` | 3.3 kB  | 0.6 kB   |
+| `theme`  | 0.8 kB  | < 0.1 kB |
+
+Most of `Button`'s JS is Base UI's button (about 3.1 kB gzip). Our wrapper adds about 0.1 kB.
 
 ## Principles
 
 - **No provider required.** Theming is CSS variables on any ancestor. `ThemeProvider` adds scheme state and overrides.
 - **Tokens only.** Components read `--tact-*` variables and never hardcode colors or scales.
-- **Tree-shakeable.** `sideEffects` only lists CSS, and each module builds to its own file.
+- **Tree-shakeable.** One entry per component, `sideEffects` lists only CSS, and each module builds to its own file.
 - **Motion budget.** Animate `transform` and `opacity` only, and respect `prefers-reduced-motion`.
 - **React is a peer.** It is never bundled.

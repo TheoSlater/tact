@@ -14,6 +14,8 @@ const externalPackages = Object.keys({ ...pkg.dependencies, ...pkg.peerDependenc
 const isExternal = (id: string) =>
   externalPackages.some((name) => id === name || id.startsWith(`${name}/`));
 
+const src = (path: string) => fileURLToPath(new URL(`./src/${path}`, import.meta.url));
+
 export default defineConfig({
   plugins: [componentCss()],
   build: {
@@ -21,16 +23,20 @@ export default defineConfig({
     sourcemap: true,
     minify: false,
     emptyOutDir: true,
-    // Each module's CSS ships next to its JS so bundlers include only what is imported.
     cssCodeSplit: true,
     lib: {
-      entry: { index: fileURLToPath(new URL('./src/index.ts', import.meta.url)) },
+      // One entry per public subpath: "." , "./button", "./theme".
+      entry: {
+        index: src('index.ts'),
+        'button/index': src('button/index.ts'),
+        'theme/index': src('theme/index.ts'),
+      },
       formats: ['es'],
     },
     rollupOptions: {
       external: isExternal,
       output: {
-        // One output file per source module keeps consumer tree shaking precise.
+        // Keep one output file per source module so consumer bundlers shake precisely.
         preserveModules: true,
         preserveModulesRoot: 'src',
         entryFileNames: '[name].js',

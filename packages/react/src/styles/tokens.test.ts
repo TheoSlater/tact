@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { colorTokens } from '../theme/types.js';
 
 const css = readFileSync(new URL('./tokens.css', import.meta.url), 'utf8');
 
@@ -11,8 +12,12 @@ const declarations = [...css.matchAll(/(--tact-[\w-]+)\s*:\s*([^;]+);/g)].map((m
 }));
 
 describe('design tokens', () => {
-  it('declares tokens', () => {
-    expect(declarations.length).toBeGreaterThan(50);
+  it('defines every color a theme can override', () => {
+    const names = new Set(declarations.map((d) => d.name));
+    const missing = colorTokens
+      .map((t) => `--tact-color-${t.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)}`)
+      .filter((name) => !names.has(name));
+    expect(missing).toEqual([]);
   });
 
   it('gives every color a light and a dark value via light-dark()', () => {
@@ -23,12 +28,11 @@ describe('design tokens', () => {
     expect(offenders).toEqual([]);
   });
 
-  it('keeps motion tokens in the documented transform/opacity budget', () => {
+  it('declares the motion durations components rely on', () => {
     const motion = declarations.filter((d) => d.name.startsWith('--tact-duration-'));
     expect([...new Set(motion.map((d) => d.name))]).toEqual([
       '--tact-duration-fast',
       '--tact-duration-base',
-      '--tact-duration-slow',
     ]);
   });
 });

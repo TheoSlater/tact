@@ -15,7 +15,15 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./styles.css": "./dist/styles/index.css"
+    "./button": {
+      "types": "./dist/button/index.d.ts",
+      "import": "./dist/button/index.js"
+    },
+    "./theme": {
+      "types": "./dist/theme/index.d.ts",
+      "import": "./dist/theme/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
   },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -24,6 +32,7 @@
     "build": "vite build && tsc -p tsconfig.build.json && node scripts/copy-styles.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "size": "node scripts/size.mjs",
     "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints ./styles.css"
   },
   "peerDependencies": {
@@ -37,6 +46,7 @@
     "@types/node": "^24.19.5",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "esbuild": "^0.25.12",
     "jsdom": "^26.0.0",
     "publint": "^0.3.0",
     "react": "^19.0.0",

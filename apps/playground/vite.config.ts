@@ -10,8 +10,9 @@ export default defineConfig({
   resolve: {
     // Develop against library source so edits show up without a build step.
     alias: [
-      { find: '@tact-ui/react/styles.css', replacement: `${libSrc}/styles/index.css` },
-      { find: '@tact-ui/react', replacement: `${libSrc}/index.ts` },
+      { find: /^@tact-ui\/react\/styles\.css$/, replacement: `${libSrc}/styles/tokens.css` },
+      { find: /^@tact-ui\/react\/(button|theme)$/, replacement: `${libSrc}/$1/index.ts` },
+      { find: /^@tact-ui\/react$/, replacement: `${libSrc}/index.ts` },
     ],
   },
 });

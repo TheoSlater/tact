@@ -1,11 +1,14 @@
+@layer tact.tokens, tact.components;
+
 @layer tact.components {
   .tact-button {
-    /* Per-variant values are set below; these are the fallbacks. */
+    /* Variant values are set below. These are the fallbacks. */
     --tact-button-background: transparent;
     --tact-button-foreground: var(--tact-color-foreground);
     --tact-button-border: transparent;
     --tact-button-hover: var(--tact-color-hover);
 
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -33,7 +36,6 @@
     box-shadow: var(--tact-focus-ring);
   }
 
-  /* Variants */
   .tact-button[data-variant="primary"] {
     --tact-button-background: var(--tact-color-primary);
     --tact-button-foreground: var(--tact-color-primary-foreground);
@@ -45,17 +47,12 @@
     --tact-button-border: var(--tact-color-border-strong);
   }
 
-  .tact-button[data-variant="ghost"] {
-    --tact-button-hover: var(--tact-color-hover);
-  }
-
   .tact-button[data-variant="danger"] {
     --tact-button-background: var(--tact-color-danger);
     --tact-button-foreground: var(--tact-color-danger-foreground);
     --tact-button-hover: color-mix(in srgb, var(--tact-color-danger) 85%, transparent);
   }
 
-  /* Sizes */
   .tact-button[data-size="sm"] {
     --tact-button-height: var(--tact-control-height-sm);
     --tact-button-padding-inline: var(--tact-space-3);
@@ -72,7 +69,7 @@
     font-size: var(--tact-font-size-md);
   }
 
-  /* States. Base UI sets data-disabled and keeps the button focusable when asked to. */
+  /* Base UI sets data-disabled. The button stays focusable when disabled if asked to. */
   .tact-button:hover:not([data-disabled]) {
     background-color: var(--tact-button-hover);
   }

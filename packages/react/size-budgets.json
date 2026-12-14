@@ -1,0 +1,6 @@
+{
+  "$comment": "Gzip bytes a consumer ships per public entry (React excluded). Raise only with a reason.",
+  "button": { "js": 3500, "css": 700 },
+  "button (root import)": { "js": 3500, "css": 700 },
+  "theme": { "js": 900, "css": 64 }
+}

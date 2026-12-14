@@ -13,8 +13,9 @@
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "test": "pnpm -r test",
+    "size": "pnpm --filter @tact-ui/react size",
     "check:package": "pnpm --filter @tact-ui/react check:package",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm check:package"
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm size && pnpm check:package"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.0.0",
