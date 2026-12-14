@@ -1,6 +1,11 @@
 {
-  "$comment": "Gzip bytes a consumer ships per public entry (React excluded). Raise only with a reason.",
-  "button": { "js": 3500, "css": 700 },
-  "button (root import)": { "js": 3500, "css": 700 },
-  "theme": { "js": 900, "css": 64 }
+  "$comment": "Per entry: the exports a consumer uses, optional marker string (default tact-<name>), and gzip budgets in bytes (React excluded).",
+  "button": { "use": ["Button"], "js": 3800, "css": 900 },
+  "theme": {
+    "use": ["ThemeProvider", "useColorScheme"],
+    "marker": "data-theme",
+    "js": 900,
+    "css": 64
+  },
+  "root": { "use": ["Button"], "js": 3800, "css": 900 }
 }

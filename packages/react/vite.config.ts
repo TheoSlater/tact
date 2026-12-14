@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import { componentCss } from './build/component-css';
+import { listEntries } from './scripts/entries.mjs';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as {
   dependencies?: Record<string, string>;
@@ -25,11 +26,15 @@ export default defineConfig({
     emptyOutDir: true,
     cssCodeSplit: true,
     lib: {
-      // One entry per public subpath: "." , "./button", "./theme".
+      // One entry for the root barrel, plus one per component folder (see scripts/entries.mjs).
       entry: {
         index: src('index.ts'),
-        'button/index': src('button/index.ts'),
-        'theme/index': src('theme/index.ts'),
+        ...Object.fromEntries(
+          listEntries(new URL('./src/', import.meta.url)).map((name) => [
+            `${name}/index`,
+            src(`${name}/index.ts`),
+          ]),
+        ),
       },
       formats: ['es'],
     },

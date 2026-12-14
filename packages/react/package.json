@@ -29,10 +29,12 @@
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.build.json && node scripts/copy-styles.mjs",
+    "sync": "node scripts/sync-exports.mjs",
+    "build": "node scripts/sync-exports.mjs && vite build && tsc -p tsconfig.build.json && node scripts/copy-styles.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "size": "node scripts/size.mjs",
+    "check:exports": "node scripts/sync-exports.mjs --check",
     "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints ./styles.css"
   },
   "peerDependencies": {
