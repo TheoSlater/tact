@@ -1,7 +1,9 @@
-import { copyFile, mkdir } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
+import { cp, mkdir } from 'node:fs/promises';
 
-const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-await mkdir(resolve(packageRoot, 'dist'), { recursive: true });
-await copyFile(resolve(packageRoot, 'src/styles.css'), resolve(packageRoot, 'dist/styles.css'));
+// Stylesheets are not imported from JS, so Vite never emits them. Copy the styles
+// folder (minus tests) so relative @imports in index.css still resolve in dist/.
+await mkdir(new URL('../dist/', import.meta.url), { recursive: true });
+await cp(new URL('../src/styles/', import.meta.url), new URL('../dist/styles/', import.meta.url), {
+  recursive: true,
+  filter: (source) => !source.endsWith('.test.ts'),
+});

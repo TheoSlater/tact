@@ -1,0 +1,103 @@
+/*
+ * Design tokens. Every value a component uses comes from here, so a consumer
+ * can retheme by overriding variables on any ancestor.
+ *
+ * Colors use light-dark(): each token has a light and a dark value, and the
+ * element's color-scheme picks one. Dark mode is therefore a single attribute
+ * flip with no duplicated declarations and no React re-render.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Color: surfaces and text */
+  --tact-color-background: light-dark(#ffffff, #0f0f10);
+  --tact-color-surface: light-dark(#ffffff, #18181b);
+  --tact-color-surface-raised: light-dark(#f8f8f8, #222225);
+  --tact-color-foreground: light-dark(#18181b, #f4f4f5);
+  --tact-color-muted: light-dark(#71717a, #a1a1aa);
+  --tact-color-border: light-dark(#e4e4e7, #34343a);
+  --tact-color-border-strong: light-dark(#d4d4d8, #52525b);
+
+  /* Color: intent */
+  --tact-color-primary: light-dark(#18181b, #f4f4f5);
+  --tact-color-primary-foreground: light-dark(#fafafa, #18181b);
+  --tact-color-accent: light-dark(#4f46e5, #818cf8);
+  --tact-color-danger: light-dark(#dc2626, #f87171);
+  --tact-color-success: light-dark(#16a34a, #4ade80);
+  --tact-color-warning: light-dark(#d97706, #fbbf24);
+
+  /* Color: interaction */
+  --tact-color-hover: light-dark(#f4f4f5, #27272a);
+  --tact-color-active: light-dark(#e4e4e7, #34343a);
+  --tact-color-disabled: light-dark(#a1a1aa, #52525b);
+  --tact-color-overlay: light-dark(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.6));
+
+  /* Typography */
+  --tact-font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --tact-font-family-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --tact-font-size-xs: 0.75rem;
+  --tact-font-size-sm: 0.875rem;
+  --tact-font-size-md: 1rem;
+  --tact-font-size-lg: 1.125rem;
+  --tact-font-weight-regular: 400;
+  --tact-font-weight-medium: 500;
+  --tact-font-weight-semibold: 600;
+  --tact-line-height-tight: 1.25;
+  --tact-line-height-normal: 1.5;
+
+  /* Space: a 4px base scale */
+  --tact-space-0: 0;
+  --tact-space-1: 0.25rem;
+  --tact-space-2: 0.5rem;
+  --tact-space-3: 0.75rem;
+  --tact-space-4: 1rem;
+  --tact-space-5: 1.25rem;
+  --tact-space-6: 1.5rem;
+  --tact-space-8: 2rem;
+
+  /* Shape */
+  --tact-radius-sm: 4px;
+  --tact-radius-md: 6px;
+  --tact-radius-lg: 10px;
+  --tact-radius-full: 9999px;
+  --tact-border-width: 1px;
+  --tact-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --tact-shadow-md: 0 4px 16px rgb(0 0 0 / 0.12);
+
+  /* Controls */
+  --tact-control-height-sm: 2rem;
+  --tact-control-height-md: 2.25rem;
+  --tact-control-height-lg: 2.75rem;
+  --tact-focus-ring: 0 0 0 2px var(--tact-color-background), 0 0 0 4px var(--tact-color-accent);
+
+  /* Motion: transform and opacity only; see motion rules in docs */
+  --tact-duration-fast: 120ms;
+  --tact-duration-base: 200ms;
+  --tact-duration-slow: 320ms;
+  --tact-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --tact-ease-emphasized: cubic-bezier(0.3, 0, 0, 1.15);
+
+  /* Layering */
+  --tact-z-dropdown: 1000;
+  --tact-z-overlay: 1100;
+  --tact-z-modal: 1200;
+  --tact-z-toast: 1300;
+  --tact-z-tooltip: 1400;
+}
+
+/* Explicit theme override. Setting data-theme on any element scopes the scheme. */
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --tact-duration-fast: 0ms;
+    --tact-duration-base: 0ms;
+    --tact-duration-slow: 0ms;
+  }
+}

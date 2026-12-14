@@ -1,6 +1,8 @@
 node_modules/
 dist/
-.vite/
-benchmarks/.tmp/
-benchmarks/results/*
-!benchmarks/results/baseline.json
+coverage/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+!.env.example

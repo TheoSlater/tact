@@ -1,6 +1,8 @@
 {
   "name": "@tact-ui/react",
-  "version": "0.1.0",
+  "version": "0.0.0",
+  "description": "Lightweight, tree-shakeable React UI components with CSS-variable theming.",
+  "license": "MIT",
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -8,39 +10,38 @@
   "files": [
     "dist"
   ],
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./styles.css": "./dist/styles.css",
-    "./*": {
-      "types": "./dist/*.d.ts",
-      "import": "./dist/*.js"
-    },
-    "./button.css": "./dist/button.css"
+    "./styles.css": "./dist/styles/index.css"
   },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json && node scripts/copy-styles.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints ./styles.css"
   },
   "peerDependencies": {
     "react": ">=18",
     "react-dom": ">=18"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.0",
+    "@testing-library/jest-dom": "^6.6.0",
+    "@testing-library/react": "^16.1.0",
+    "@types/node": "^24.19.5",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "jsdom": "^26.0.0",
+    "publint": "^0.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "typescript": "^5.7.0",
     "vite": "^6.0.0",
-    "vite-plugin-dts": "^4.5.0"
-  },
-  "dependencies": {
-    "@base-ui/react": "^1.9.0"
+    "vitest": "^3.0.0"
   }
 }
