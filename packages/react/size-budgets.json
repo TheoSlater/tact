@@ -38,7 +38,7 @@
   "theme": {
     "use": ["ThemeProvider", "useColorScheme"],
     "marker": "data-theme",
-    "js": 900,
+    "js": 1050,
     "css": 64
   },
   "root": {

@@ -52,5 +52,8 @@
         }
       }
     }
-  ]
+  ],
+  "files": {
+    "includes": ["**", "!docs/tokens.md"]
+  }
 }

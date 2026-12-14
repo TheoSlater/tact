@@ -79,7 +79,9 @@
     "test": "vitest run",
     "size": "node scripts/size.mjs",
     "check:exports": "node scripts/sync-exports.mjs --check",
-    "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints ./styles.css"
+    "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints ./styles.css",
+    "docs": "node scripts/sync-docs.mjs",
+    "check:docs": "node scripts/sync-docs.mjs --check"
   },
   "peerDependencies": {
     "react": ">=18",

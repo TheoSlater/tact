@@ -46,23 +46,36 @@ function subscribeToSystemScheme(onChange: () => void) {
 const getSystemIsDark = () => window.matchMedia(DARK_QUERY).matches;
 const getServerSystemIsDark = () => false;
 
-function readStoredScheme(key: string | undefined, fallback: ColorScheme): ColorScheme {
-  if (!key) return fallback;
+// Stored scheme is an external store. Writes notify same-tab listeners, and the storage
+// event covers other tabs. Server and first client render both use the default, so
+// hydration matches; the stored value applies right after.
+const storageListeners = new Set<() => void>();
+
+function subscribeToStorage(onChange: () => void) {
+  storageListeners.add(onChange);
+  window.addEventListener('storage', onChange);
+  return () => {
+    storageListeners.delete(onChange);
+    window.removeEventListener('storage', onChange);
+  };
+}
+
+function readStoredScheme(key: string): ColorScheme | null {
   try {
     const stored = window.localStorage.getItem(key);
-    return SCHEMES.find((s) => s === stored) ?? fallback;
+    return SCHEMES.find((s) => s === stored) ?? null;
   } catch {
-    return fallback;
+    return null; // Storage can be blocked. Fall back to the default.
   }
 }
 
-function writeStoredScheme(key: string | undefined, scheme: ColorScheme) {
-  if (!key) return;
+function writeStoredScheme(key: string, scheme: ColorScheme) {
   try {
     window.localStorage.setItem(key, scheme);
   } catch {
-    // Storage can be unavailable (private mode, quota). The scheme still applies this session.
+    // Storage can be full or blocked. The scheme still applies for this session.
   }
+  for (const listener of storageListeners) listener();
 }
 
 /**
@@ -77,9 +90,20 @@ export function ThemeProvider({
   storageKey,
   theme,
 }: ThemeProviderProps) {
-  const [uncontrolled, setUncontrolled] = useState<ColorScheme>(() =>
-    readStoredScheme(storageKey, defaultScheme),
+  const storedScheme = useSyncExternalStore(
+    useCallback(
+      (onChange: () => void) => (storageKey ? subscribeToStorage(onChange) : () => {}),
+      [storageKey],
+    ),
+    useCallback(
+      () => (storageKey ? (readStoredScheme(storageKey) ?? defaultScheme) : defaultScheme),
+      [storageKey, defaultScheme],
+    ),
+    () => defaultScheme,
   );
+
+  const [memoryScheme, setMemoryScheme] = useState<ColorScheme | null>(null);
+  const uncontrolled = storageKey ? storedScheme : (memoryScheme ?? defaultScheme);
   const scheme = controlled ?? uncontrolled;
 
   const systemIsDark = useSyncExternalStore(
@@ -91,20 +115,22 @@ export function ThemeProvider({
 
   const setScheme = useCallback(
     (next: ColorScheme) => {
-      if (controlled === undefined) setUncontrolled(next);
-      writeStoredScheme(storageKey, next);
+      if (controlled === undefined) {
+        if (storageKey) writeStoredScheme(storageKey, next);
+        else setMemoryScheme(next);
+      }
       onSchemeChange?.(next);
     },
     [controlled, storageKey, onSchemeChange],
   );
 
-  // Overlays portal into this element so their colors and overrides match the subtree.
-  const [portalContainer, setPortalContainer] = useState<HTMLDivElement | null>(null);
-
   const contextValue = useMemo(
     () => ({ scheme, resolvedScheme, setScheme }),
     [scheme, resolvedScheme, setScheme],
   );
+
+  // Overlays portal into this element so their colors and overrides match the subtree.
+  const [portalContainer, setPortalContainer] = useState<HTMLDivElement | null>(null);
 
   // `display: contents` keeps the provider out of layout. The data-theme attribute scopes
   // light-dark() and the token overrides to this subtree.

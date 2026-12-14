@@ -145,3 +145,40 @@ describe('themeStyle', () => {
     });
   });
 });
+
+describe('ThemeProvider hydration', () => {
+  it('hydrates server markup without a mismatch when a scheme is stored', async () => {
+    window.localStorage.setItem('tact-hydrate', 'dark');
+    const { renderToString } = await import('react-dom/server');
+    const { hydrateRoot } = await import('react-dom/client');
+    const { act } = await import('react');
+
+    // The server has no localStorage, so it renders the default.
+    const html = renderToString(
+      <ThemeProvider storageKey="tact-hydrate">
+        <SchemeProbe />
+      </ThemeProvider>,
+    );
+    expect(html).toContain('system:light');
+
+    const container = document.createElement('div');
+    container.innerHTML = html;
+    document.body.append(container);
+    const errors: unknown[] = [];
+    const spy = vi.spyOn(console, 'error').mockImplementation((...args) => errors.push(args));
+
+    await act(async () => {
+      hydrateRoot(
+        container,
+        <ThemeProvider storageKey="tact-hydrate">
+          <SchemeProbe />
+        </ThemeProvider>,
+      );
+    });
+
+    spy.mockRestore();
+    expect(errors).toEqual([]);
+    expect(container.querySelector('[data-testid="state"]')).toHaveTextContent('dark:dark');
+    container.remove();
+  });
+});

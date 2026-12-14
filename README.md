@@ -11,16 +11,19 @@ Lightweight, tree-shakeable React UI components with CSS-variable theming.
 
 ## Commands
 
-| Command                       | What it does                               |
-| ----------------------------- | ------------------------------------------ |
-| `pnpm install`                | Install the workspace                      |
-| `pnpm dev`                    | Run the playground                         |
-| `pnpm test`                   | Run library tests (Vitest + jsdom)         |
-| `pnpm lint` / `pnpm lint:fix` | Biome lint and format                      |
-| `pnpm typecheck`              | TypeScript across packages                 |
-| `pnpm build`                  | Build the library to `packages/react/dist` |
-| `pnpm check:package`          | `publint` and `attw` on the packed package |
-| `pnpm check`                  | All of the above, the same as CI           |
+| Command                             | What it does                                           |
+| ----------------------------------- | ------------------------------------------------------ |
+| `pnpm install`                      | Install the workspace                                  |
+| `pnpm dev`                          | Run the playground                                     |
+| `pnpm test`                         | Run library tests (Vitest + jsdom)                     |
+| `pnpm lint` / `pnpm lint:fix`       | Biome lint and format                                  |
+| `pnpm typecheck`                    | TypeScript across packages                             |
+| `pnpm build`                        | Build the library to `packages/react/dist`             |
+| `pnpm size`                         | Bundle-size budgets per entry (after build)            |
+| `pnpm check:package`                | `publint` and `attw` on the packed package             |
+| `pnpm --filter @tact-ui/react sync` | Regenerate the root barrel and `exports` from `src/*/` |
+| `pnpm --filter @tact-ui/react docs` | Regenerate `docs/tokens.md` from the stylesheet        |
+| `pnpm check`                        | Everything above, the same as CI                       |
 
 ## Usage
 
@@ -53,9 +56,22 @@ export function App() {
 | Entry                       | Exports                                                           |
 | --------------------------- | ----------------------------------------------------------------- |
 | `@tact-ui/react/styles.css` | Design tokens (`--tact-*`). Import once.                          |
-| `@tact-ui/react/button`     | `Button`, `ButtonProps`, `ButtonVariant`, `ButtonSize`            |
+| `@tact-ui/react/button`     | `Button`                                                          |
+| `@tact-ui/react/input`      | `Input`                                                           |
+| `@tact-ui/react/field`      | `Field` (`Root`, `Label`, `Description`, `Error`)                 |
+| `@tact-ui/react/form`       | `Form`                                                            |
+| `@tact-ui/react/checkbox`   | `Checkbox`                                                        |
+| `@tact-ui/react/switch`     | `Switch`                                                          |
+| `@tact-ui/react/tabs`       | `Tabs` (`Root`, `List`, `Tab`, `Panel`)                           |
+| `@tact-ui/react/popover`    | `Popover`                                                         |
+| `@tact-ui/react/tooltip`    | `Tooltip`                                                         |
+| `@tact-ui/react/dialog`     | `Dialog`                                                          |
+| `@tact-ui/react/select`     | `Select`                                                          |
+| `@tact-ui/react/toast`      | `Toast`, `useToast`                                               |
 | `@tact-ui/react/theme`      | `ThemeProvider`, `useColorScheme`, color and theme types          |
 | `@tact-ui/react`            | Everything above. Tree-shakes to the same output as the subpaths. |
+
+Component reference: [docs/components.md](docs/components.md). Token reference: [docs/tokens.md](docs/tokens.md).
 
 `ThemeProvider` is optional. Without it, components use the default light and dark tokens.
 
@@ -77,17 +93,26 @@ The provider is a `display: contents` element. It does not set a page background
 
 `pnpm size` measures what a consumer ships (gzip, React excluded) and fails when a budget in `packages/react/size-budgets.json` is exceeded. It also checks that `Button` pulls in no theme code.
 
-| Entry    | JS gzip | CSS gzip |
-| -------- | ------- | -------- |
-| `button` | 3.3 kB  | 0.6 kB   |
-| `theme`  | 0.8 kB  | < 0.1 kB |
+| Entry      | JS gzip | CSS gzip |
+| ---------- | ------- | -------- |
+| `button`   | 3.3 kB  | 0.8 kB   |
+| `input`    | 9.8 kB  | 0.4 kB   |
+| `checkbox` | 8.5 kB  | 0.6 kB   |
+| `switch`   | 6.4 kB  | 0.5 kB   |
+| `tabs`     | 13.7 kB | 0.5 kB   |
+| `popover`  | 41.5 kB | 0.6 kB   |
+| `select`   | 45.9 kB | 0.8 kB   |
+| `dialog`   | 24.2 kB | 0.6 kB   |
+| `toast`    | 26.7 kB | 0.8 kB   |
+| `tooltip`  | 34.3 kB | 0.5 kB   |
 
-Most of `Button`'s JS is Base UI's button (about 3.1 kB gzip). Our wrapper adds about 0.1 kB.
+These are what each entry costs alone. Base UI supplies most of the JavaScript, and it is shared when an app uses several components. The root barrel ships every component stylesheet, so import from subpaths.
 
 ## Principles
 
 - **No provider required.** Theming is CSS variables on any ancestor. `ThemeProvider` adds scheme state and overrides.
 - **Tokens only.** Components read `--tact-*` variables and never hardcode colors or scales.
 - **Tree-shakeable.** One entry per component, `sideEffects` lists only CSS, and each module builds to its own file.
+- **One source of truth.** Entries come from `src/<name>/index.ts`. Exports, barrel and docs are generated and checked in CI.
 - **Motion budget.** Animate `transform`, `opacity` and colors only, never layout properties. Respect `prefers-reduced-motion`.
 - **React is a peer.** It is never bundled.
