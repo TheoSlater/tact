@@ -37,6 +37,7 @@ function App() {
           display: 'grid',
           gap: 'var(--tact-space-4)',
           background: 'var(--tact-color-background)',
+          fontFamily: 'var(--tact-font-family)',
           color: 'var(--tact-color-foreground)',
         }}
       >

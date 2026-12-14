@@ -19,6 +19,7 @@ export const colorTokens = [
   'warning',
   'hover',
   'disabled',
+  'overlay',
 ] as const;
 
 export type ColorToken = (typeof colorTokens)[number];

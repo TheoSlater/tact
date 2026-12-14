@@ -33,6 +33,7 @@ describe('design tokens', () => {
     expect([...new Set(motion.map((d) => d.name))]).toEqual([
       '--tact-duration-fast',
       '--tact-duration-base',
+      '--tact-duration-slow',
     ]);
   });
 });

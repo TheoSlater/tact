@@ -29,6 +29,7 @@
 
     --tact-color-hover: light-dark(#f4f4f5, #27272a);
     --tact-color-disabled: light-dark(#a1a1aa, #52525b);
+    --tact-color-overlay: light-dark(rgb(9 9 11 / 0.4), rgb(0 0 0 / 0.6));
 
     --tact-font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     --tact-font-size-sm: 0.875rem;
@@ -45,6 +46,9 @@
     --tact-space-6: 1.5rem;
     --tact-space-8: 2rem;
 
+    --tact-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.08);
+    --tact-shadow-md: 0 8px 24px rgb(0 0 0 / 0.14);
+
     --tact-radius-sm: 4px;
     --tact-radius-md: 6px;
     --tact-radius-lg: 10px;
@@ -58,7 +62,16 @@
     /* Motion: transform and opacity only */
     --tact-duration-fast: 120ms;
     --tact-duration-base: 200ms;
+    --tact-duration-slow: 320ms;
     --tact-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --tact-ease-emphasized: cubic-bezier(0.3, 0, 0, 1.15);
+
+    /* Layering for overlays. Higher paints above lower. */
+    --tact-z-dropdown: 1000;
+    --tact-z-overlay: 1100;
+    --tact-z-modal: 1200;
+    --tact-z-toast: 1300;
+    --tact-z-tooltip: 1400;
   }
 
   /* Scope a scheme explicitly. Set data-theme on any element. */
@@ -76,6 +89,7 @@
     :root {
       --tact-duration-fast: 0ms;
       --tact-duration-base: 0ms;
+      --tact-duration-slow: 0ms;
     }
   }
 }

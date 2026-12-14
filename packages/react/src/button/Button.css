@@ -2,11 +2,12 @@
 
 @layer tact.components {
   .tact-button {
-    /* Variant values are set below. These are the fallbacks. */
+    /* Variant sets these. Hover is a solid color, so the button never goes see-through. */
     --tact-button-background: transparent;
     --tact-button-foreground: var(--tact-color-foreground);
     --tact-button-border: transparent;
     --tact-button-hover: var(--tact-color-hover);
+    --tact-button-shadow: none;
 
     box-sizing: border-box;
     display: inline-flex;
@@ -18,17 +19,28 @@
     border: var(--tact-border-width) solid var(--tact-button-border);
     border-radius: var(--tact-radius-md);
     background: var(--tact-button-background);
+    box-shadow: var(--tact-button-shadow);
     color: var(--tact-button-foreground);
-    font: inherit;
+    font-family: var(--tact-font-family);
     font-size: var(--tact-font-size-sm);
     font-weight: var(--tact-font-weight-medium);
     line-height: 1;
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    /* Color and transform only. The focus ring is not transitioned, so it appears at once. */
     transition:
       background-color var(--tact-duration-fast) var(--tact-ease-standard),
       transform var(--tact-duration-fast) var(--tact-ease-standard);
+  }
+
+  /* Icons inside the button size to the text and never shrink. */
+  .tact-button > svg {
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
   }
 
   .tact-button:focus-visible {
@@ -39,18 +51,33 @@
   .tact-button[data-variant="primary"] {
     --tact-button-background: var(--tact-color-primary);
     --tact-button-foreground: var(--tact-color-primary-foreground);
-    --tact-button-hover: color-mix(in srgb, var(--tact-color-primary) 85%, transparent);
+    --tact-button-hover: color-mix(
+      in oklab,
+      var(--tact-color-primary) 88%,
+      var(--tact-color-background)
+    );
+    --tact-button-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), var(--tact-shadow-sm);
   }
 
   .tact-button[data-variant="secondary"] {
     --tact-button-background: var(--tact-color-surface);
     --tact-button-border: var(--tact-color-border-strong);
+    --tact-button-shadow: var(--tact-shadow-sm);
+  }
+
+  .tact-button[data-variant="ghost"] {
+    --tact-button-hover: var(--tact-color-hover);
   }
 
   .tact-button[data-variant="danger"] {
     --tact-button-background: var(--tact-color-danger);
     --tact-button-foreground: var(--tact-color-danger-foreground);
-    --tact-button-hover: color-mix(in srgb, var(--tact-color-danger) 85%, transparent);
+    --tact-button-hover: color-mix(
+      in oklab,
+      var(--tact-color-danger) 88%,
+      var(--tact-color-background)
+    );
+    --tact-button-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), var(--tact-shadow-sm);
   }
 
   .tact-button[data-size="sm"] {
@@ -69,7 +96,7 @@
     font-size: var(--tact-font-size-md);
   }
 
-  /* Base UI sets data-disabled. The button stays focusable when disabled if asked to. */
+  /* Base UI sets data-disabled. It stays focusable when disabled if asked to. */
   .tact-button:hover:not([data-disabled]) {
     background-color: var(--tact-button-hover);
   }

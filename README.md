@@ -89,5 +89,5 @@ Most of `Button`'s JS is Base UI's button (about 3.1 kB gzip). Our wrapper adds 
 - **No provider required.** Theming is CSS variables on any ancestor. `ThemeProvider` adds scheme state and overrides.
 - **Tokens only.** Components read `--tact-*` variables and never hardcode colors or scales.
 - **Tree-shakeable.** One entry per component, `sideEffects` lists only CSS, and each module builds to its own file.
-- **Motion budget.** Animate `transform` and `opacity` only, and respect `prefers-reduced-motion`.
+- **Motion budget.** Animate `transform`, `opacity` and colors only, never layout properties. Respect `prefers-reduced-motion`.
 - **React is a peer.** It is never bundled.
